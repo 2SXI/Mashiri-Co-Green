@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mashiri &amp; Co. | Registered Public Accountants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ledger-green:#0F2A1D;
+    --ledger-green-2:#173A28;
+    --parchment:#F2EBDD;
+    --parchment-2:#E9DFC9;
+    --brass:#C9A227;
+    --brass-soft:#E0C667;
+    --ink:#1B2228;
+    --sage:#8FA98C;
+    --rule:rgba(15,42,29,0.14);
+    --rule-light:rgba(242,235,221,0.18);
+    --max:1200px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--parchment);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ============ Reduced motion ============ */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ============ Focus states ============ */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  /* ============ Header ============ */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(242,235,221,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+    transition:background 0.3s ease;
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:var(--ledger-green);
+  }
+  .brand-mark{
+    width:38px;height:38px;
+    border:1.5px solid var(--ledger-green);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:16px;
+    position:relative;
+  }
+  .brand-mark::after{
+    content:'';
+    position:absolute;
+    inset:5px;
+    border:1px solid var(--brass);
+    border-radius:50%;
+  }
+  .brand-name{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    font-weight:600;
+    line-height:1.1;
+  }
+  .brand-name span{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    font-weight:400;
+    letter-spacing:0.18em;
+    color:var(--sage);
+    margin-top:2px;
+  }
+  nav.links{
+    display:flex;
+    gap:36px;
+    font-size:14.5px;
+    font-weight:500;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1.5px;
+    background:var(--brass);
+    transition:width 0.25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+
+  .nav-cta{
+    background:var(--ledger-green);
+    color:var(--parchment);
+    padding:10px 22px;
+    border-radius:3px;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid var(--ledger-green);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .nav-cta:hover{
+    background:transparent;
+    color:var(--ledger-green);
+  }
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .menu-toggle svg{display:block;}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;
+    padding:170px 0 100px;
+    background:var(--ledger-green);
+    color:var(--parchment);
+    overflow:hidden;
+  }
+  .hero::before{
+    /* ledger ruled lines */
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      var(--rule-light) 47px,
+      var(--rule-light) 48px
+    );
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .hero::after{
+    /* margin rule */
+    content:'';
+    position:absolute;
+    top:0; bottom:0;
+    left:90px;
+    width:1px;
+    background:rgba(201,162,39,0.35);
+    pointer-events:none;
+  }
+  @media (max-width:820px){
+    .hero::after{left:24px;}
+  }
+
+  .hero-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr; gap:48px;}
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--brass-soft);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--brass-soft);
+  }
+
+  .hero h1{
+    font-size:clamp(40px, 6vw, 68px);
+    line-height:1.05;
+    font-weight:600;
+    color:var(--parchment);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--brass-soft);
+    font-weight:500;
+  }
+  .hero p.lead{
+    margin-top:24px;
+    font-size:18px;
+    line-height:1.7;
+    color:rgba(242,235,221,0.78);
+    max-width:520px;
+  }
+  .hero-cta-row{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--brass);
+    color:var(--ledger-green);
+    padding:15px 30px;
+    border-radius:3px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid var(--brass);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(201,162,39,0.25);
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--parchment);
+    padding:15px 30px;
+    border-radius:3px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid rgba(242,235,221,0.3);
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-secondary:hover{
+    border-color:var(--parchment);
+    background:rgba(242,235,221,0.06);
+  }
+
+  /* ===== Ledger card (signature element) ===== */
+  .ledger-card{
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:6px;
+    padding:30px 28px 26px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.45);
+    position:relative;
+  }
+  .ledger-card::before{
+    content:'';
+    position:absolute;
+    top:14px; left:14px; right:14px; bottom:14px;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    pointer-events:none;
+  }
+  .ledger-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:1.5px solid var(--ledger-green);
+    padding-bottom:12px;
+    margin-bottom:6px;
+  }
+  .ledger-head h3{
+    font-size:16px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .ledger-head span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--sage);
+  }
+  .ledger-row{
+    display:grid;
+    grid-template-columns:1fr 90px;
+    gap:8px;
+    padding:13px 0;
+    border-bottom:1px dashed var(--rule);
+    font-size:14.5px;
+    align-items:center;
+    opacity:0;
+    transform:translateX(-8px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .ledger-row.visible{opacity:1; transform:translateX(0);}
+  .ledger-row:last-of-type{border-bottom:none;}
+  .ledger-row .amt{
+    font-family:'JetBrains Mono',monospace;
+    text-align:right;
+    font-weight:600;
+    color:var(--ledger-green);
+  }
+  .ledger-row .amt.status-good{
+    color:#3f7a4f;
+  }
+  .ledger-foot{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--sage);
+    letter-spacing:0.05em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .pulse-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--brass);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:0.4; transform:scale(0.8);}
+  }
+
+  /* ============ Section basics ============ */
+  section{padding:96px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:60px;
+  }
+  .section-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ledger-green);
+    opacity:0.55;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .section-eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--ledger-green);
+    opacity:0.4;
+  }
+  .section-head h2{
+    font-size:clamp(30px, 4vw, 44px);
+    line-height:1.15;
+  }
+  .section-head p{
+    margin-top:16px;
+    font-size:16.5px;
+    line-height:1.7;
+    color:#4A4136;
+  }
+
+  /* ============ About ============ */
+  .about{
+    background:var(--parchment);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+  }
+  .about-text p{
+    font-size:16.5px;
+    line-height:1.8;
+    color:#3C3528;
+    margin:0 0 18px;
+  }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .stat{
+    background:var(--parchment);
+    padding:28px 24px;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:36px;
+    font-weight:600;
+    color:var(--ledger-green);
+    display:flex;
+    align-items:baseline;
+    gap:4px;
+  }
+  .stat .num .unit{
+    font-size:18px;
+    color:var(--brass);
+    font-weight:600;
+  }
+  .stat .label{
+    margin-top:8px;
+    font-size:13px;
+    color:#6b6151;
+    letter-spacing:0.02em;
+  }
+
+  .values-list{
+    margin-top:28px;
+    display:grid;
+    gap:14px;
+  }
+  .value-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    padding:16px 0;
+    border-top:1px solid var(--rule);
+  }
+  .value-item:first-child{border-top:none; padding-top:0;}
+  .value-mark{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--brass);
+    margin-top:3px;
+    flex-shrink:0;
+    width:24px;
+  }
+  .value-item h4{
+    font-size:16px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    margin-bottom:4px;
+  }
+  .value-item p{
+    font-size:14.5px;
+    color:#6b6151;
+    margin:0;
+    line-height:1.6;
+  }
+
+  /* ============ Services - Ledger table ============ */
+  .services{
+    background:var(--ledger-green);
+    color:var(--parchment);
+    position:relative;
+  }
+  .services .section-eyebrow{color:var(--brass-soft); opacity:0.85;}
+  .services .section-eyebrow::before{background:var(--brass-soft); opacity:0.6;}
+  .services .section-head h2{color:var(--parchment);}
+  .services .section-head p{color:rgba(242,235,221,0.7);}
+
+  .ledger-table{
+    border-top:1px solid rgba(242,235,221,0.18);
+  }
+  .ledger-entry{
+    display:grid;
+    grid-template-columns:64px 1fr 1.4fr;
+    gap:32px;
+    padding:32px 0;
+    border-bottom:1px solid rgba(242,235,221,0.12);
+    align-items:start;
+    transition:background 0.3s ease;
+  }
+  .ledger-entry:nth-child(even){
+    background:rgba(242,235,221,0.03);
+  }
+  .ledger-entry:hover{
+    background:rgba(201,162,39,0.06);
+  }
+  @media (max-width:780px){
+    .ledger-entry{grid-template-columns:1fr; gap:12px; padding:26px 0;}
+  }
+  .entry-code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--brass);
+    padding-top:4px;
+  }
+  .entry-title h3{
+    font-size:22px;
+    color:var(--parchment);
+    font-weight:600;
+  }
+  .entry-title p{
+    margin-top:8px;
+    font-size:14px;
+    color:rgba(242,235,221,0.55);
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.02em;
+  }
+  .entry-detail ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px 24px;
+  }
+  @media (max-width:560px){
+    .entry-detail ul{grid-template-columns:1fr;}
+  }
+  .entry-detail li{
+    font-size:14.5px;
+    color:rgba(242,235,221,0.8);
+    padding-left:18px;
+    position:relative;
+    line-height:1.5;
+  }
+  .entry-detail li::before{
+    content:'—';
+    position:absolute;
+    left:0;
+    color:var(--brass-soft);
+  }
+
+  /* ============ Track record / journal ============ */
+  .journal{
+    background:var(--parchment-2);
+  }
+  .journal-list{
+    display:grid;
+    gap:0;
+    border-top:1px solid var(--rule);
+  }
+  .journal-entry{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:32px;
+    padding:30px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  @media (max-width:780px){
+    .journal-entry{grid-template-columns:1fr; gap:8px;}
+  }
+  .journal-meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--ledger-green);
+  }
+  .journal-meta .duration{
+    display:block;
+    margin-top:6px;
+    color:#8a7e68;
+    font-size:12px;
+  }
+  .journal-body h4{
+    font-size:19px;
+    font-weight:600;
+    font-family:'Fraunces',serif;
+    margin-bottom:4px;
+  }
+  .journal-body .industry{
+    font-size:13px;
+    color:var(--sage-d, #6f8a6c);
+    font-family:'JetBrains Mono',monospace;
+    margin-bottom:10px;
+    display:inline-block;
+  }
+  .journal-body p.summary{
+    font-size:15px;
+    line-height:1.7;
+    color:#4A4136;
+    margin:0;
+  }
+
+  /* ============ Credentials strip ============ */
+  .credentials{
+    background:var(--ledger-green);
+    color:var(--parchment);
+    padding:64px 0;
+  }
+  .cred-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:32px;
+    text-align:center;
+  }
+  @media (max-width:900px){
+    .cred-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:520px){
+    .cred-grid{grid-template-columns:1fr;}
+  }
+  .cred-item{
+    border-left:1px solid rgba(242,235,221,0.15);
+    padding:8px 20px;
+    background:none;
+    border-top:none; border-right:none; border-bottom:none;
+    font-family:inherit;
+    color:inherit;
+    cursor:pointer;
+    text-align:center;
+    border-radius:4px;
+    transition:background 0.2s ease;
+  }
+  .cred-item:hover{
+    background:rgba(201,162,39,0.06);
+  }
+  .cred-item:first-child{border-left:none;}
+  @media (max-width:900px){
+    .cred-item:nth-child(odd){border-left:none;}
+  }
+  @media (max-width:520px){
+    .cred-item{border-left:none; border-top:1px solid rgba(242,235,221,0.15); padding-top:24px;}
+    .cred-item:first-child{border-top:none; padding-top:8px;}
+  }
+  .cred-item .cred-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--brass-soft);
+    margin-bottom:10px;
+  }
+  .cred-item .cred-value{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    font-weight:600;
+  }
+  .cred-item .cred-sub{
+    margin-top:6px;
+    font-size:12.5px;
+    color:rgba(242,235,221,0.6);
+  }
+  .cred-footnote{
+    margin-top:36px;
+    text-align:center;
+    font-size:12.5px;
+    color:rgba(242,235,221,0.45);
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.02em;
+  }
+
+  /* ============ Team ============ */
+  .team{
+    background:var(--parchment);
+  }
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:40px;
+  }
+  @media (max-width:780px){
+    .team-grid{grid-template-columns:1fr;}
+  }
+  .team-card{
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:32px;
+    background:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .team-card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:4px; height:100%;
+    background:var(--brass);
+  }
+  .team-card .role{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:10px;
+  }
+  .team-card h3{
+    font-size:24px;
+    margin-bottom:14px;
+  }
+  .team-card p{
+    font-size:15px;
+    line-height:1.7;
+    color:#4A4136;
+    margin:0;
+  }
+
+  /* ============ Contact ============ */
+  .contact{
+    background:var(--ledger-green);
+    color:var(--parchment);
+  }
+  .contact .section-eyebrow{color:var(--brass-soft); opacity:0.85;}
+  .contact .section-eyebrow::before{background:var(--brass-soft); opacity:0.6;}
+  .contact .section-head h2{color:var(--parchment);}
+  .contact .section-head p{color:rgba(242,235,221,0.7);}
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  @media (max-width:900px){
+    .contact-grid{grid-template-columns:1fr; gap:40px;}
+  }
+
+  .contact-details{
+    display:grid;
+    gap:24px;
+  }
+  .contact-row{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    padding-bottom:20px;
+    border-bottom:1px solid rgba(242,235,221,0.12);
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-icon{
+    width:40px;height:40px;
+    border:1px solid rgba(201,162,39,0.4);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    color:var(--brass-soft);
+  }
+  .contact-row h4{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--brass-soft);
+    margin-bottom:6px;
+    font-weight:500;
+  }
+  .contact-row p, .contact-row a{
+    font-size:16px;
+    color:var(--parchment);
+    text-decoration:none;
+    line-height:1.6;
+  }
+  .contact-row a:hover{color:var(--brass-soft);}
+
+  /* form */
+  .form-card{
+    background:rgba(242,235,221,0.04);
+    border:1px solid rgba(242,235,221,0.12);
+    border-radius:6px;
+    padding:32px;
+  }
+  .form-card h3{
+    font-size:20px;
+    color:var(--parchment);
+    margin-bottom:6px;
+  }
+  .form-card .sub{
+    font-size:14px;
+    color:rgba(242,235,221,0.6);
+    margin-bottom:24px;
+  }
+  .field{
+    margin-bottom:18px;
+  }
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(242,235,221,0.55);
+    margin-bottom:8px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    background:rgba(242,235,221,0.06);
+    border:1px solid rgba(242,235,221,0.18);
+    border-radius:3px;
+    padding:12px 14px;
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .field input::placeholder, .field textarea::placeholder{
+    color:rgba(242,235,221,0.35);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--brass);
+    background:rgba(242,235,221,0.09);
+    outline:none;
+  }
+  .field textarea{resize:vertical; min-height:100px;}
+
+  .submit-btn{
+    width:100%;
+    background:var(--brass);
+    color:var(--ledger-green);
+    border:1px solid var(--brass);
+    padding:14px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(201,162,39,0.2);
+  }
+
+  /* ============ Footer ============ */
+  footer{
+    background:#0A1D14;
+    color:rgba(242,235,221,0.55);
+    padding:48px 0 32px;
+    font-size:13.5px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+    border-bottom:1px solid rgba(242,235,221,0.08);
+    padding-bottom:32px;
+    margin-bottom:24px;
+  }
+  .footer-brand{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    color:var(--parchment);
+  }
+  .footer-brand span{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    color:var(--sage);
+    margin-top:4px;
+  }
+  .footer-links{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .footer-links a{
+    text-decoration:none;
+    color:rgba(242,235,221,0.6);
+    font-size:13.5px;
+    transition:color 0.2s ease;
+  }
+  .footer-links a:hover{color:var(--brass-soft);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:rgba(242,235,221,0.35);
+  }
+
+  /* ============ Document Lightbox ============ */
+  .doc-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,42,29,0.55);
+    backdrop-filter:blur(3px);
+    z-index:200;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s ease;
+  }
+  .doc-overlay.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .doc-lightbox{
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%, -48%) scale(0.97);
+    width:min(560px, 90vw);
+    max-height:80vh;
+    overflow-y:auto;
+    background:var(--parchment);
+    border-radius:8px;
+    z-index:201;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s ease, transform 0.3s ease;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.5);
+  }
+  .doc-lightbox.open{
+    opacity:1;
+    pointer-events:auto;
+    transform:translate(-50%, -50%) scale(1);
+  }
+  .doc-lightbox-head{
+    padding:24px 28px;
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    position:sticky;
+    top:0;
+    background:var(--parchment);
+  }
+  .doc-lightbox-head .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:8px;
+    display:block;
+  }
+  .doc-lightbox-head h3{font-size:20px;}
+  .doc-lightbox-body{padding:24px 28px 32px;}
+  .doc-detail-grid{
+    display:grid;
+    gap:14px;
+  }
+  .doc-detail-grid > div{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding-bottom:12px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .doc-detail-grid > div:last-child{border-bottom:none; padding-bottom:0;}
+  .dd-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#8a7e68;
+  }
+  .dd-value{
+    font-size:15px;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .dd-value.status-ok{
+    color:#3f5a3c;
+    font-weight:600;
+  }
+  .doc-verify-line{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+    font-size:13px;
+    color:#8a7e68;
+    line-height:1.7;
+  }
+  .portal-close{
+    background:none;
+    border:1px solid var(--rule);
+    border-radius:50%;
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    color:var(--ink);
+    flex-shrink:0;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .portal-close:hover{
+    border-color:var(--brass);
+    color:var(--brass);
+  }
+
+  /* ============ Reveal on scroll ============ */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ============ Mobile nav ============ */
+  @media (max-width:880px){
+    nav.links, .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+    nav.links.mobile-open{
+      display:flex;
+      position:absolute;
+      top:100%;
+      left:0; right:0;
+      background:var(--parchment);
+      flex-direction:column;
+      padding:20px 32px 28px;
+      gap:18px;
+      border-bottom:1px solid var(--rule);
+    }
+    .nav-cta.mobile-open{
+      display:inline-flex;
+      position:absolute;
+      bottom:24px;
+      left:32px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="nav">
+    <a href="#top" class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-name">Mashiri &amp; Co.
+        <span>REGISTERED PUBLIC ACCOUNTANTS</span>
+      </div>
+    </a>
+    <nav class="links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#track-record">Track Record</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta" id="nav-cta">Request a consultation</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Est. 2019 · Harare, Zimbabwe</div>
+        <h1>Books that balance.<br>Advice that <em>compounds</em>.</h1>
+        <p class="lead">Mashiri &amp; Co. is a registered firm of public accountants offering integrated tax, audit and consulting services — built on quality control, peer review and IFRS compliance, for businesses that plan to be around a while.</p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn-primary">
+            Speak to a Director
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a href="#services" class="btn-secondary">View services</a>
+        </div>
+      </div>
+
+      <!-- Signature status card -->
+      <div class="ledger-card" aria-hidden="false">
+        <div class="ledger-head">
+          <h3>Firm Status</h3>
+          <span class="mono">Verified 2026</span>
+        </div>
+        <div class="ledger-row" data-row="1">
+          <span>Company registration</span>
+          <span class="amt status-good">Current</span>
+        </div>
+        <div class="ledger-row" data-row="2">
+          <span>Practising certificate</span>
+          <span class="amt status-good">No. 148</span>
+        </div>
+        <div class="ledger-row" data-row="3">
+          <span>ZIMRA tax clearance</span>
+          <span class="amt status-good">Valid</span>
+        </div>
+        <div class="ledger-row" data-row="4">
+          <span>IFRS compliance</span>
+          <span class="amt status-good">Yes</span>
+        </div>
+        <div class="ledger-foot">
+          <span class="pulse-dot"></span>
+          Tax clearance valid Jan – Jun 2026 · re-registered Oct 2025
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Who we are</div>
+        <h2>A firm built on quality control and good governance</h2>
+        <p>Incorporated in Harare and re-registered under the Companies and Other Business Entities Act, we work with owner-managed businesses across farming, hospitality, retail and irrigation — handling the numbers so our clients can focus on growth.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Our mission is to provide exceptional financial and professional services while maintaining the highest standards of integrity. We help clients meet their current needs and build the systems — accounting, controls and reporting — that support long-term success.</p>
+          <p>Every engagement is supported by a system of quality control, regular peer review, continuing professional education for our team, and full compliance with International Financial Reporting Standards (IFRS).</p>
+
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="num">2019</div>
+              <div class="label">Year incorporated in Harare</div>
+            </div>
+            <div class="stat">
+              <div class="num">3<span class="unit">core</span></div>
+              <div class="label">Service lines — tax, audit, consulting</div>
+            </div>
+            <div class="stat">
+              <div class="num">5<span class="unit">+</span></div>
+              <div class="label">Sectors served, from farming to hospitality</div>
+            </div>
+            <div class="stat">
+              <div class="num">2026</div>
+              <div class="label">Current ZIMRA tax clearance on file</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-size:22px; margin-bottom:6px;">Core Values</h3>
+          <p style="font-size:14.5px; color:#6b6151; margin:0 0 4px;">The principles every engagement is measured against.</p>
+          <div class="values-list">
+            <div class="value-item">
+              <span class="value-mark mono">01</span>
+              <div>
+                <h4>Reliability</h4>
+                <p>To be trusted and dependable, engagement after engagement.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-mark mono">02</span>
+              <div>
+                <h4>Integrity</h4>
+                <p>To demonstrate professionalism in every undertaking, large or small.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-mark mono">03</span>
+              <div>
+                <h4>Good Governance</h4>
+                <p>To promote transparency and accountability in our work and our clients'.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-mark mono">04</span>
+              <div>
+                <h4>Honesty</h4>
+                <p>To be truthful and ethical in every recommendation we make.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-mark mono">05</span>
+              <div>
+                <h4>Teamwork</h4>
+                <p>To work collectively — across our firm and with yours — to reach shared goals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">What we do</div>
+        <h2>Three ledgers. One firm.</h2>
+        <p>Fully integrated tax, audit and consulting services — tailored to give you an effective route toward your business ambitions.</p>
+      </div>
+
+      <div class="ledger-table">
+        <div class="ledger-entry reveal">
+          <div class="entry-code mono">01 / TAX</div>
+          <div class="entry-title">
+            <h3>Taxation</h3>
+            <p>Income Tax · PAYE · VAT · ZIMRA registration</p>
+          </div>
+          <div class="entry-detail">
+            <ul>
+              <li>Online Income Tax, PAYE and VAT returns</li>
+              <li>Tax registration with ZIMRA</li>
+              <li>Tax clearance certificate applications</li>
+              <li>Advice on the latest tax matters and trends</li>
+              <li>Personal and business-level tax strategy</li>
+              <li>Ongoing tax consulting on a continuous basis</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ledger-entry reveal">
+          <div class="entry-code mono">02 / AUDIT</div>
+          <div class="entry-title">
+            <h3>Audit</h3>
+            <p>Audit &amp; assurance · internal audit · forensic audit</p>
+          </div>
+          <div class="entry-detail">
+            <ul>
+              <li>Audit &amp; assurance engagements</li>
+              <li>Internal audit and controls review</li>
+              <li>Forensic audit and investigation</li>
+              <li>IFRS-compliant reporting</li>
+              <li>Systems of internal control design</li>
+              <li>Peer-reviewed, quality-controlled delivery</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ledger-entry reveal">
+          <div class="entry-code mono">03 / CONSULT</div>
+          <div class="entry-title">
+            <h3>Consulting</h3>
+            <p>Bookkeeping · advisory · company secretarial</p>
+          </div>
+          <div class="entry-detail">
+            <ul>
+              <li>Bookkeeping &amp; accounting</li>
+              <li>Forecasting and budget preparation</li>
+              <li>Management and year-end accounts</li>
+              <li>Payroll management</li>
+              <li>Company secretarial services</li>
+              <li>Financial due diligence &amp; valuations</li>
+              <li>Business proposals, mergers &amp; acquisitions</li>
+              <li>Investment analysis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRACK RECORD ============ -->
+  <section class="journal" id="track-record">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Track record</div>
+        <h2>Selected client engagements</h2>
+        <p>A sample of the businesses we've set up systems for, advised, and grown with — across contract farming, hospitality, debt collection and irrigation.</p>
+      </div>
+
+      <div class="journal-list">
+        <div class="journal-entry reveal">
+          <div class="journal-meta">
+            Consulting Accountant
+            <span class="duration">Sept 2020 — to date</span>
+          </div>
+          <div class="journal-body">
+            <h4>Leguminosea (Private) Limited</h4>
+            <span class="industry mono">Contract farming &amp; seed marketing</span>
+            <p class="summary">Set up a full manual accounting system, implemented a computerised system (FinCon), and built internal controls. Ongoing tax consulting, PAYE and VAT registration, plus training and Board advisory.</p>
+          </div>
+        </div>
+
+        <div class="journal-entry reveal">
+          <div class="journal-meta">
+            Consulting Accountant
+            <span class="duration">May 2019 — Mar 2020</span>
+          </div>
+          <div class="journal-body">
+            <h4>Tropicana Hospitality (Private) Limited</h4>
+            <span class="industry mono">Hospitality — multi-site group</span>
+            <p class="summary">Built accounting systems for four properties across Harare, Gweru and Kwekwe, implemented QuickBooks, recruited and trained bookkeepers, and provided tax consulting and Board advisory services.</p>
+          </div>
+        </div>
+
+        <div class="journal-entry reveal">
+          <div class="journal-meta">
+            Consulting Accountant
+            <span class="duration">Jan 2017 — to date</span>
+          </div>
+          <div class="journal-body">
+            <h4>Laxcon (Private) Limited</h4>
+            <span class="industry mono">Debt collection</span>
+            <p class="summary">Established a manual accounting system covering cashbook, journals and ledgers, alongside ongoing tax consulting and advisory support to the Board of Directors.</p>
+          </div>
+        </div>
+
+        <div class="journal-entry reveal">
+          <div class="journal-meta">
+            Consulting Accountant
+            <span class="duration">Jan — Mar 2019</span>
+          </div>
+          <div class="journal-body">
+            <h4>Ossessione (Pvt) Ltd t/a Mhukahuru Tours</h4>
+            <span class="industry mono">Hospitality &amp; tourism development</span>
+            <p class="summary">Built the financial models behind two tender proposals for tourism accommodation at Darwendale Recreational Park. The client won a 25-year lease to develop a photographic safari facility.</p>
+          </div>
+        </div>
+
+        <div class="journal-entry reveal">
+          <div class="journal-meta">
+            Tax Consultant
+            <span class="duration">Jan 2017 — to date</span>
+          </div>
+          <div class="journal-body">
+            <h4>Prime Irrigation (Private) Limited</h4>
+            <span class="industry mono">Irrigation equipment &amp; accessories</span>
+            <p class="summary">Registered the business with the Deeds and Companies Registry and with ZIMRA, then continued ongoing tax consulting services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDENTIALS ============ -->
+  <section class="credentials">
+    <div class="wrap">
+      <div class="cred-grid">
+        <button class="cred-item reveal" data-doc="cert-reg">
+          <div class="cred-label">Registration</div>
+          <div class="cred-value mono">62045A02102025</div>
+          <div class="cred-sub">Re-registered 6 Oct 2025</div>
+        </button>
+        <button class="cred-item reveal" data-doc="cert-practice">
+          <div class="cred-label">Practising Certificate</div>
+          <div class="cred-value mono">No. 148</div>
+          <div class="cred-sub">Public Accountants &amp; Auditors Board, Zimbabwe</div>
+        </button>
+        <button class="cred-item reveal" data-doc="cert-tax">
+          <div class="cred-label">ZIMRA Tax Clearance</div>
+          <div class="cred-value mono">ITF263</div>
+          <div class="cred-sub">Valid Jan — Jun 2026</div>
+        </button>
+        <button class="cred-item reveal" data-doc="cert-entity">
+          <div class="cred-label">Standards</div>
+          <div class="cred-value mono">IFRS</div>
+          <div class="cred-sub">Full compliance across engagements</div>
+        </button>
+      </div>
+      <div class="cred-footnote reveal">Tap any item to view details, or verify directly at <span class="mono">cipz.gov.zw</span> / <span class="mono">mytaxselfservice.zimra.co.zw</span>.</div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="team" id="team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Leadership</div>
+        <h2>The Directors</h2>
+        <p>Two directors, one practising certificate holder, and a firm built around hands-on, consulting-led service.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="role">Managing Director</div>
+          <h3>Cleopas T. Mashiri</h3>
+          <p>Holder of Practising Certificate No. 148 issued under the Public Accountants and Auditors Act, Cleopas leads the firm's tax and consulting practice — with engagements spanning contract farming, debt collection and irrigation since 2017.</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="role">Executive Director</div>
+          <h3>Portifa Musekiwa</h3>
+          <p>Appointed Director in 2025, Portifa brings additional governance and oversight capacity to the firm as it grows its audit and assurance practice across Harare and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Get in touch</div>
+        <h2>Let's open the books</h2>
+        <p>Whether you need a one-off audit, ongoing bookkeeping, or a full company secretarial service — reach out and a Director will respond directly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-details reveal">
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Office</h4>
+              <p>6th Floor, Batanai Gardens<br>57 Jason Moyo Ave, Harare</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.69 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Call / WhatsApp</h4>
+              <p><a href="tel:+263783545876">+263 783 545 876</a><br><a href="tel:+263718794615">+263 718 794 615</a></p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4V4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:acaciafinancials@gmail.com">acaciafinancials@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <h4>Hours</h4>
+              <p>Monday — Friday, 08:00 — 17:00 CAT</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="contact-form">
+          <h3>Request a consultation</h3>
+          <div class="sub">Tell us a little about what you need — we'll get back to you within one business day.</div>
+
+          <div class="field">
+            <label for="cf-name">Full name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="cf-company">Company</label>
+            <input type="text" id="cf-company" name="company" placeholder="Business name (optional)">
+          </div>
+          <div class="field">
+            <label for="cf-service">Service of interest</label>
+            <select id="cf-service" name="service">
+              <option>Taxation</option>
+              <option>Audit &amp; Assurance</option>
+              <option>Consulting / Bookkeeping</option>
+              <option>Company Secretarial</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" placeholder="What can we help with?" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        Mashiri &amp; Co.
+        <span>REGISTERED PUBLIC ACCOUNTANTS (PRIVATE) LIMITED</span>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#track-record">Track Record</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mashiri &amp; Co. Registered Public Accountants (Private) Limited. Entity No. 62045A02102025.</span>
+      <span>Harare, Zimbabwe</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Document Viewer Lightbox ============ -->
+<div class="doc-overlay" id="doc-overlay"></div>
+<div class="doc-lightbox" id="doc-lightbox" role="dialog" aria-modal="true" aria-labelledby="doc-lightbox-title">
+  <div class="doc-lightbox-head">
+    <div>
+      <span class="eyebrow">Verified document</span>
+      <h3 id="doc-lightbox-title">Certificate</h3>
+    </div>
+    <button class="portal-close" id="doc-close" aria-label="Close document viewer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="doc-lightbox-body" id="doc-lightbox-body"></div>
+</div>
+
+<script>
+  // ===== Header scroll state =====
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      header.style.background = 'rgba(242,235,221,0.96)';
+      header.style.boxShadow = '0 4px 20px -10px rgba(15,42,29,0.15)';
+    } else {
+      header.style.background = 'rgba(242,235,221,0.86)';
+      header.style.boxShadow = 'none';
+    }
+  });
+
+  // ===== Mobile menu =====
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const navCta = document.getElementById('nav-cta');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('mobile-open');
+    navCta.classList.toggle('mobile-open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('mobile-open');
+    navCta.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ===== Reveal on scroll =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ===== Ledger rows animate in sequence =====
+  const ledgerRows = document.querySelectorAll('.ledger-row');
+  const ledgerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        ledgerRows.forEach((row, i) => {
+          setTimeout(() => row.classList.add('visible'), i * 180 + 200);
+        });
+        ledgerObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  if (ledgerRows.length) ledgerObserver.observe(ledgerRows[0].closest('.ledger-card'));
+
+  // ===== Document Verification Lightbox =====
+  const docOverlay = document.getElementById('doc-overlay');
+  const docLightbox = document.getElementById('doc-lightbox');
+  const docClose = document.getElementById('doc-close');
+  const docTitle = document.getElementById('doc-lightbox-title');
+  const docBody = document.getElementById('doc-lightbox-body');
+
+  const docContent = {
+    'cert-reg': {
+      title: 'Certificate of Re-registration',
+      html: `
+        <div class="doc-detail-grid">
+          <div><span class="dd-label">Entity name</span><span class="dd-value">Mashiri &amp; Company Registered Public Accountants (Private) Limited</span></div>
+          <div><span class="dd-label">Entity number</span><span class="dd-value mono">62045A02102025</span></div>
+          <div><span class="dd-label">Date of incorporation</span><span class="dd-value">24 June 2019</span></div>
+          <div><span class="dd-label">Date of re-registration</span><span class="dd-value">6 October 2025</span></div>
+          <div><span class="dd-label">Status</span><span class="dd-value status-ok">Registered</span></div>
+          <div><span class="dd-label">Issuing authority</span><span class="dd-value">Chief Registrar of Companies, Zimbabwe</span></div>
+        </div>
+        <p class="doc-verify-line">Verify at <span class="mono">cipz.gov.zw</span> using the entity number above or the certificate's QR code.</p>
+      `
+    },
+    'cert-practice': {
+      title: 'Practising Certificate No. 148',
+      html: `
+        <div class="doc-detail-grid">
+          <div><span class="dd-label">Certificate holder</span><span class="dd-value">Mashiri, Cleopas T.</span></div>
+          <div><span class="dd-label">Authorised to practise as</span><span class="dd-value">Public Accountant</span></div>
+          <div><span class="dd-label">Certificate number</span><span class="dd-value mono">148</span></div>
+          <div><span class="dd-label">Issued</span><span class="dd-value">10 January 2001</span></div>
+          <div><span class="dd-label">Conditions</span><span class="dd-value">Nil</span></div>
+          <div><span class="dd-label">Issuing body</span><span class="dd-value">Public Accountants and Auditors Board, Zimbabwe</span></div>
+        </div>
+        <p class="doc-verify-line">Issued under the Public Accountants and Auditors Act [Chapter 27:12].</p>
+      `
+    },
+    'cert-tax': {
+      title: 'ZIMRA Tax Clearance Certificate (ITF263)',
+      html: `
+        <div class="doc-detail-grid">
+          <div><span class="dd-label">Taxpayer name</span><span class="dd-value">Mashiri &amp; Company Registered Public Accountants</span></div>
+          <div><span class="dd-label">TIN</span><span class="dd-value mono">2001676523</span></div>
+          <div><span class="dd-label">Tax position</span><span class="dd-value status-ok">Satisfactory — no tax should be withheld</span></div>
+          <div><span class="dd-label">Validity period</span><span class="dd-value">1 January 2026 — 30 June 2026</span></div>
+          <div><span class="dd-label">Issued</span><span class="dd-value">27 December 2025</span></div>
+          <div><span class="dd-label">Authentication code</span><span class="dd-value mono">48983509</span></div>
+        </div>
+        <p class="doc-verify-line">Verify at <span class="mono">mytaxselfservice.zimra.co.zw</span> using the authentication code or QR code on the certificate.</p>
+      `
+    },
+    'cert-entity': {
+      title: 'Entity Summary & Directors',
+      html: `
+        <div class="doc-detail-grid">
+          <div><span class="dd-label">Registered office</span><span class="dd-value">10773 Budiriro 5, Harare</span></div>
+          <div><span class="dd-label">Major object</span><span class="dd-value">Accounting, taxation, auditing, company secretarial and financial advisory services</span></div>
+          <div><span class="dd-label">Liability</span><span class="dd-value">Limited by shares</span></div>
+          <div><span class="dd-label">Authorised shares</span><span class="dd-value">2,000 ordinary shares</span></div>
+          <div><span class="dd-label">Director — Managing</span><span class="dd-value">Cleopas Tsvakayi Mashiri, appointed 24 June 2019</span></div>
+          <div><span class="dd-label">Director</span><span class="dd-value">Portifa Musekiwa, appointed 8 October 2025</span></div>
+          <div><span class="dd-label">Secretary / Principal Officer</span><span class="dd-value">Cleopas Tsvakayi Mashiri, appointed 6 October 2025</span></div>
+        </div>
+        <p class="doc-verify-line">Source: Entity Summary Document, The Companies Office of Zimbabwe.</p>
+      `
+    }
+  };
+
+  function openDoc(key){
+    const data = docContent[key];
+    if (!data) return;
+    docTitle.textContent = data.title;
+    docBody.innerHTML = data.html;
+    docLightbox.classList.add('open');
+    docOverlay.classList.add('open');
+  }
+  function closeDoc(){
+    docLightbox.classList.remove('open');
+    docOverlay.classList.remove('open');
+  }
+  document.querySelectorAll('.cred-item').forEach(card => {
+    card.addEventListener('click', () => openDoc(card.getAttribute('data-doc')));
+  });
+  docClose.addEventListener('click', closeDoc);
+  docOverlay.addEventListener('click', closeDoc);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDoc();
+  });
+
+  // ===== Contact form =====
+  const contactForm = document.getElementById('contact-form');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('.submit-btn');
+    const original = btn.textContent;
+    btn.textContent = 'Message sent ✓';
+    btn.style.background = '#8FA98C';
+    btn.style.borderColor = '#8FA98C';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      contactForm.reset();
+    }, 2400);
+  });
+</script>
+
+</body>
+</html>
